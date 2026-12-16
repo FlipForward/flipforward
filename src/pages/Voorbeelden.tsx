@@ -29,8 +29,7 @@ const Voorbeelden = () => (
     <main id="main" className="pb-20 pt-28 sm:pt-32">
       {/* Kop */}
       <header className="container mx-auto max-w-4xl px-4 sm:px-6">
-        <p className="eyebrow">Voor bedrijven in de Kempen</p>
-        <h1 className="h-section mt-4">
+        <h1 className="h-section">
           Zo kan de website van uw zaak eruitzien
         </h1>
         <p className="mt-6 max-w-[65ch] text-lg leading-relaxed text-muted-foreground [text-wrap:pretty]">
@@ -75,7 +74,7 @@ const Voorbeelden = () => (
           </h2>
           <p className="mt-4 max-w-[65ch] leading-relaxed text-muted-foreground [text-wrap:pretty]">
             Deze bedrijven zijn verzonnen. Elke site wordt gemaakt rond wat úw klanten
-            zoeken, en werkt even vlot op een gsm als op een computer.
+            zoeken.
           </p>
         </div>
         <div className="container mx-auto mt-12 max-w-6xl space-y-16 px-4 sm:space-y-24 sm:px-6">
@@ -198,7 +197,6 @@ const ERBIJ = [
   "Gebouwd om gevonden te worden in Google, Google Maps en AI-tools",
   "Hosting, beveiliging en updates: daar hoeft u niet naar om te kijken",
   "Kleine aanpassingen gewoon mailen, ik zet ze online",
-  "Privacyverklaring, ondernemingsnummer en https in orde",
 ];
 
 const STAPPEN = [

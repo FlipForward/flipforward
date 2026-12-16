@@ -147,11 +147,9 @@ export function jsonLdTags(path = "/") {
   if (path === "/") return [organization, website, faqPage].map(script).join("\n    ");
   if (path === "/website-laten-maken") {
     const keys = [
-      "Wat kost een website laten maken?",
-      "Hoe lang duurt het om een website te laten maken?",
+      "Wat is de minimale looptijd?",
       "Kan ik zelf teksten aanpassen?",
       "Van wie is het domein?",
-      "Werken jullie ook buiten Retie?",
     ];
     const faq = { ...faqPage, mainEntity: faqPage.mainEntity.filter((q) => keys.includes(q.name)) };
     const crumbs = {

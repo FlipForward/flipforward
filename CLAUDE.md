@@ -125,8 +125,8 @@ Interne klantenadministratie voor Finn: lopende projecten, voortgang (vaste stap
 ## SEO & GEO
 - Doelzoekwoorden (lokaal, haalbaar): "webdesign Kempen/Retie", "website laten maken (Kempen)", "webdesigner + gemeente". Het
   nationale "webdesign bureau" is geen realistisch doel op korte termijn.
-- Homepage: titel/description in `index.html` bevatten "Webdesign Kempen" en "website laten maken". De H1 is het label boven de
-  slogan in `HeroCopy.tsx` ("Webdesign & website laten maken · Retie, Kempen"); de grote slogan is een <p>.
+- Homepage: titel/description in `index.html` bevatten "Webdesign Kempen" en "website laten maken". De H1 is de grote titel in
+  `Hero.tsx` ("Websites voor vakmannen en kmo's in de Kempen"). Geen eyebrows (kleine labels boven koppen) meer, op vraag van Finn (16/12/2026).
 - Landingspagina `/website-laten-maken` (`src/pages/WebsiteLatenMaken.tsx`): prijzen, wat erin zit, werkwijze, werk, regio, FAQ.
   Alles uit `site.ts`. JSON-LD: Organization + FAQ-subset + BreadcrumbList. Gelinkt vanuit footer en Diensten.
 - Werkregio: `business.towns` in `site.ts` (gemeenten in de structured data, FAQ, landingspagina, llms.txt). **Geen aparte pagina per

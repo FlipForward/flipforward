@@ -183,7 +183,7 @@ export const steps = [
   },
   {
     title: "Live + onderhoud",
-    text: "Je site gaat live op je eigen domein. Hosting, updates, back-ups en beveiliging regelen wij daarna.",
+    text: "Je site gaat live op je eigen domein. Daarna volgt het onderhoud.",
   },
 ];
 
@@ -195,7 +195,7 @@ export const faqs = [
     q: "Wat kost een website laten maken?",
     a: `Bij FlipForward betaal je een eenmalige opstartkost en daarna een vast bedrag per maand voor hosting, onderhoud en aanpassingen: ${packages
       .map((p) => `${p.name} ${p.setupFrom ? "vanaf " : ""}${formatEuroText(p.setup)} + ${formatEuroText(p.monthly)} per maand`)
-      .join(", ")}. Betaal je per jaar, dan krijg je 1 maand gratis. Start en Business kan je ook huren zonder opstartkost. Er wordt geen btw aangerekend.`,
+      .join(", ")}.`,
   },
   {
     q: "Kan ik een website huren zonder opstartkost?",
@@ -206,7 +206,7 @@ export const faqs = [
   },
   {
     q: "Hoe lang duurt het om een website te laten maken?",
-    a: "Meestal 2 tot 6 weken, afhankelijk van het pakket en van hoe snel teksten en beelden klaar zijn. Je krijgt eerst een voorstel en een ontwerp om te bekijken.",
+    a: "Meestal 2 tot 6 weken, afhankelijk van het pakket en van hoe snel teksten en beelden klaar zijn.",
   },
   {
     q: "Wat is de minimale looptijd?",
@@ -222,7 +222,7 @@ export const faqs = [
   },
   {
     q: "Wat als ik wil stoppen?",
-    a: "Na de minimale looptijd van 12 maanden kun je maandelijks opzeggen. Je domeinnaam staat op jouw naam en neem je mee, en je krijgt je teksten, foto's en logo's terug. Het ontwerp en de code van de website blijven eigendom van FlipForward; een overname ervan is bespreekbaar.",
+    a: "Je neemt je domeinnaam mee en krijgt je teksten, foto's en logo's terug. Het ontwerp en de code van de website blijven eigendom van FlipForward; een overname ervan is bespreekbaar.",
   },
   {
     q: "Kan ik zelf teksten aanpassen?",
