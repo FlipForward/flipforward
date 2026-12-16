@@ -30,7 +30,7 @@ const WebsiteLatenMaken = () => {
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground sm:text-xl">
             FlipForward bouwt websites voor kmo's en
             zelfstandigen in de Kempen, tegen een vaste prijs, en blijft daarna je vaste aanspreekpunt voor hosting, onderhoud en
-            aanpassingen. Hieronder lees je wat het kost, hoe het verloopt en wat er in zit.
+            aanpassingen.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href="/#contact" className="ff-btn ff-btn-primary">
@@ -48,7 +48,7 @@ const WebsiteLatenMaken = () => {
             </h2>
             <p className="mt-4 text-muted-foreground">
               Je betaalt één keer een opstartkost voor ontwerp en bouw, en daarna een vast bedrag per maand. Daarin zitten hosting,
-              beveiliging, updates en een aantal uur aanpassingen. Zo veroudert je website niet en weet je altijd waar je aan toe bent.
+              beveiliging, updates en een aantal uur aanpassingen. Zo ken je de kosten vooraf.
             </p>
             <ul className="mt-8 grid gap-4 md:grid-cols-3">
               {packages.map((p) => (

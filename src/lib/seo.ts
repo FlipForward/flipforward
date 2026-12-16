@@ -27,7 +27,7 @@ export const routeMeta: Record<string, { title: string; description: string }> =
   },
   "/voorbeelden": {
     title: "Voorbeelden van websites voor bedrijven | FlipForward",
-    description: "Vier voorbeeldsites in vier stijlen, en waarom een goede website voor elk soort bedrijf loont. Gratis voorbeeld voor uw zaak.",
+    description: "Vier voorbeeldsites in vier stijlen: dakwerker, bakkerij, transport en kapsalon. Gratis voorbeeld voor uw zaak.",
   },
   "/404": {
     title: "Pagina niet gevonden | FlipForward",
@@ -81,7 +81,6 @@ export function jsonLd() {
     ],
     sameAs: [business.kboUrl],
     knowsAbout: ["Webdesign", "Website laten maken", "Websiteonderhoud", "Webhosting", "Zoekmachineoptimalisatie (SEO)", "Vindbaarheid in AI-zoekmachines (GEO)", "Google Bedrijfsprofiel"],
-    slogan: "Jouw zaak verdient een website die opvalt.",
     priceRange: `${formatEuro(packages[0].setup)} – ${formatEuro(packages[packages.length - 1].setup)}+`,
     currenciesAccepted: "EUR",
     knowsLanguage: "nl-BE",
