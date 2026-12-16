@@ -1,7 +1,7 @@
 import { ArrowDownRight } from "lucide-react";
 import Magnetic from "./motion/Magnetic";
 import Marquee from "./motion/Marquee";
-import { business, packages, formatEuro } from "@/lib/site";
+import { packages, formatEuro } from "@/lib/site";
 
 const TITLE = ["Websites", "voor", "vakmannen", "en", "kmo’s", "in", "de", "Kempen"];
 
@@ -14,11 +14,7 @@ const Hero = () => {
   return (
     <section id="hero" className="pb-14 pt-16 sm:pb-24 sm:pt-20">
       <div className="wrap pb-10 pt-10 sm:pb-14 sm:pt-16 lg:pt-20">
-        <h1 className="eyebrow fade-up" style={{ ["--d" as string]: "0s" }}>
-          Webdesign &amp; website laten maken · {business.city}, Kempen
-        </h1>
-
-        <p className="display mt-5 max-w-[16ch] text-foreground sm:mt-6">
+        <h1 className="display max-w-[16ch] text-foreground">
           {TITLE.map((w, i) => (
             <span key={i}>
               <span className="rise">
@@ -26,12 +22,12 @@ const Hero = () => {
               </span>{" "}
             </span>
           ))}
-        </p>
+        </h1>
 
         <div className="fade-up mt-8 grid gap-8 sm:mt-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <p className="max-w-[34rem] text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            Ik ben Finn. Ik bouw je website in 2 tot 6 weken en hou ze daarna bij: hosting, updates en aanpassingen voor een vast bedrag per
-            maand. Vanaf {formatEuro(start.setup)} opstart en {formatEuro(start.monthly)} per maand.
+            Ik bouw je website en hou ze daarna bij, voor een vaste prijs: vanaf {formatEuro(start.setup)} opstart en{" "}
+            {formatEuro(start.monthly)} per maand.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Magnetic className="w-full sm:w-auto">

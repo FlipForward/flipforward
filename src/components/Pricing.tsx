@@ -27,7 +27,7 @@ const Pricing = () => {
             Prijzen
           </h2>
           <p className="max-w-[30rem] text-lg text-muted-foreground lg:justify-self-end">
-            Eén keer opstarten, daarna een vast bedrag per maand. Er komt geen btw bij: dit zijn eindprijzen.
+            Geen btw: dit zijn eindprijzen.
           </p>
         </Reveal>
 
@@ -100,7 +100,7 @@ const Pricing = () => {
             <h3 className="text-xl tracking-[-0.01em]">In elke prijs</h3>
             <p className="mt-3 max-w-[32rem] text-muted-foreground">
               {inbegrepen.slice(0, -1).join(", ").replace(/^./, (c) => c.toUpperCase())} en {inbegrepen[inbegrepen.length - 1]}, plus een privacyverklaring en je wettelijke
-              bedrijfsgegevens. Je domeinnaam staat op jouw naam.
+              bedrijfsgegevens.
             </p>
           </div>
           <div>

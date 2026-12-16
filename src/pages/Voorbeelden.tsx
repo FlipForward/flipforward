@@ -29,13 +29,12 @@ const Voorbeelden = () => (
     <main id="main" className="pb-20 pt-28 sm:pt-32">
       {/* Kop */}
       <header className="container mx-auto max-w-4xl px-4 sm:px-6">
-        <p className="eyebrow">Voor bedrijven in de Kempen</p>
-        <h1 className="h-section mt-4">
+        <h1 className="h-section">
           Zo kan de website van uw zaak eruitzien
         </h1>
         <p className="mt-6 max-w-[65ch] text-lg leading-relaxed text-muted-foreground [text-wrap:pretty]">
           Ik ben Finn Vangronsveld, IT-student uit de Kempen met een eigen webbureau, FlipForward. Hieronder ziet u vier voorbeelden
-          in vier heel verschillende stijlen, en waarom een goede website voor elk soort bedrijf het verschil maakt. Wilt u er een
+          in vier heel verschillende stijlen. Wilt u er een
           voor uw eigen zaak zien? Dan maak ik gratis en vrijblijvend een voorbeeld met uw eigen diensten.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -54,8 +53,8 @@ const Voorbeelden = () => (
           Waarom een website, ook als iedereen u al kent
         </h2>
         <p className="mt-4 max-w-[65ch] leading-relaxed text-muted-foreground [text-wrap:pretty]">
-          Mond-tot-mondreclame blijft het beste wat er is. Maar wie uw naam doorkrijgt, zoekt u daarna bijna altijd eerst even op.
-          Wat hij dan vindt, beslist of hij belt.
+          Mond-tot-mondreclame blijft het beste wat er is. Maar wie uw naam doorkrijgt, zoekt u meestal eerst even op
+          voor hij belt.
         </p>
         <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {WAAROM.map((w) => (
@@ -74,8 +73,8 @@ const Voorbeelden = () => (
             Vier bedrijven, vier stijlen
           </h2>
           <p className="mt-4 max-w-[65ch] leading-relaxed text-muted-foreground [text-wrap:pretty]">
-            Deze bedrijven zijn verzonnen, de stijlen niet: zo verschillend kan het eruitzien. Elke site wordt gemaakt rond wat úw klanten
-            zoeken, en werkt even vlot op een gsm als op een computer.
+            Deze bedrijven zijn verzonnen. Elke site wordt gemaakt rond wat úw klanten
+            zoeken.
           </p>
         </div>
         <div className="container mx-auto mt-12 max-w-6xl space-y-16 px-4 sm:space-y-24 sm:px-6">
@@ -128,7 +127,7 @@ const Voorbeelden = () => (
               <a href="/website-laten-maken" className="text-foreground underline underline-offset-4">
                 website laten maken
               </a>
-              . Echte klanten ziet u in het{" "}
+              . Echt werk ziet u in het{" "}
               <a href="/#portfolio" className="text-foreground underline underline-offset-4">
                 portfolio
               </a>
@@ -198,7 +197,6 @@ const ERBIJ = [
   "Gebouwd om gevonden te worden in Google, Google Maps en AI-tools",
   "Hosting, beveiliging en updates: daar hoeft u niet naar om te kijken",
   "Kleine aanpassingen gewoon mailen, ik zet ze online",
-  "Privacyverklaring, ondernemingsnummer en https in orde",
 ];
 
 const STAPPEN = [

@@ -12,7 +12,7 @@ import { showcase, FEATURED } from "@/lib/showcase";
  * bewust geen aparte pagina per gemeente (dat ziet Google als doorway pages).
  * Alle cijfers en teksten komen uit site.ts, zodat ze gelijk lopen met de homepage.
  */
-const FAQ_KEYS = ["Wat kost een website laten maken?", "Hoe lang duurt het om een website te laten maken?", "Kan ik zelf teksten aanpassen?", "Van wie is het domein?", "Werken jullie ook buiten Retie?"];
+const FAQ_KEYS = ["Wat is de minimale looptijd?", "Kan ik zelf teksten aanpassen?", "Van wie is het domein?"];
 
 const WebsiteLatenMaken = () => {
   const pageFaqs = faqs.filter((f) => FAQ_KEYS.includes(f.q));
@@ -23,14 +23,13 @@ const WebsiteLatenMaken = () => {
       <Navigation />
       <main id="main" className="pb-20 pt-28 sm:pb-28 sm:pt-36">
         <article className="wrap max-w-[60rem]">
-          <p className="eyebrow">Webdesigner uit {business.city}</p>
-          <h1 className="h-section mt-4">
+          <h1 className="h-section">
             Website laten maken in de Kempen
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground sm:text-xl">
             FlipForward bouwt websites voor kmo's en
             zelfstandigen in de Kempen, tegen een vaste prijs, en blijft daarna je vaste aanspreekpunt voor hosting, onderhoud en
-            aanpassingen. Hieronder lees je wat het kost, hoe het verloopt en wat er in zit.
+            aanpassingen.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href="/#contact" className="ff-btn ff-btn-primary">
@@ -46,10 +45,6 @@ const WebsiteLatenMaken = () => {
             <h2 id="kost-title" className="text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.08] tracking-[-0.025em]">
               Wat kost een website laten maken?
             </h2>
-            <p className="mt-4 text-muted-foreground">
-              Je betaalt één keer een opstartkost voor ontwerp en bouw, en daarna een vast bedrag per maand. Daarin zitten hosting,
-              beveiliging, updates en een aantal uur aanpassingen. Zo veroudert je website niet en weet je altijd waar je aan toe bent.
-            </p>
             <ul className="mt-8 grid gap-4 md:grid-cols-3">
               {packages.map((p) => (
                 <li key={p.id}>

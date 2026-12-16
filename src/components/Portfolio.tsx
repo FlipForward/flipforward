@@ -75,7 +75,6 @@ const Portfolio = () => {
           <h2 id="portfolio-title" className="h-section">
             Werk
           </h2>
-          <p className="num pb-1 text-muted-foreground sm:pb-2 sm:text-lg">{String(projects.length).padStart(2, "0")} projecten</p>
         </Reveal>
 
         {/* Desktop: lijst met een voorbeeld dat de muis volgt */}
