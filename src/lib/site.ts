@@ -129,7 +129,6 @@ export const comparison: { label: string; values: [string | boolean, string | bo
   { label: "Catalogus / assortiment", values: [false, false, true] },
   { label: "Offerte-aanvraag & vacatures", values: [false, false, true] },
   { label: "Kwartaalrapport", values: [false, false, true] },
-  { label: "Hosting, SSL, back-ups, updates & beveiliging", values: [true, true, true] },
   { label: "Huren zonder opstart", values: ["€ 100/maand", "€ 199/maand", false] },
 ];
 

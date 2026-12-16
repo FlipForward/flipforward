@@ -85,9 +85,6 @@ const Contact = () => {
               </a>
             </Magnetic>
           </div>
-          <p className="soft mt-8 max-w-[30rem] text-[15px]">
-            Gevestigd in {business.city}, actief in de Kempen, de provincie Antwerpen en verder.
-          </p>
         </Reveal>
 
         <Reveal>
