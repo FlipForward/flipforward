@@ -22,15 +22,15 @@ export interface ShowcaseItem {
 }
 
 export const showcase: ShowcaseItem[] = [
-  { title: "finnvangronsveld.be", link: "https://finnvangronsveld.be", thumbnail: finn, w: 1200, h: 750 },
+  { title: "finnvangronsveld.be", link: "https://finnvangronsveld.be", thumbnail: finn, w: 1200, h: 3000 },
   { title: "Ground Field", link: "https://groundfield.flipforward.be", thumbnail: groundfield, w: 1200, h: 3000 },
-  { title: "DriverDash", link: "https://driverdash.be", thumbnail: driverdash, w: 1200, h: 1074 },
+  { title: "DriverDash", link: "https://driverdash.be", thumbnail: driverdash, w: 1200, h: 1498 },
   { title: "Bavago", link: "https://bavago.be", thumbnail: bavago, w: 1200, h: 3000 },
-  { title: "ATLAZ", link: "https://atlazmusic.be", thumbnail: atlaz, w: 1200, h: 1893 },
-  { title: "Hytale Vlaanderen", link: "https://hytalevlaanderen.be", thumbnail: hytale, w: 1200, h: 821 },
+  { title: "ATLAZ", link: "https://atlazmusic.be", thumbnail: atlaz, w: 1200, h: 2121 },
+  { title: "Hytale Vlaanderen", link: "https://hytalevlaanderen.be", thumbnail: hytale, w: 1200, h: 1083 },
   { title: "Flippy", link: "https://flippy.flipforward.be", thumbnail: flippy, w: 1200, h: 3000 },
-  { title: "Spuddy", link: "https://spuddy.be", thumbnail: spuddy, w: 1200, h: 1783 },
-  { title: "Hyperdrive Festival", link: "https://hyperdrivefestival.netlify.app", thumbnail: hyperdrive, w: 1200, h: 1884 },
+  { title: "Spuddy", link: "https://spuddy.be", thumbnail: spuddy, w: 1200, h: 2139 },
+  { title: "Hyperdrive Festival", link: "https://hyperdrivefestival.netlify.app", thumbnail: hyperdrive, w: 1200, h: 2023 },
   { title: "WingByte", link: "https://wingbyte.netlify.app", thumbnail: wingbyte, w: 1200, h: 3000 },
   { title: "B&B Booking System", thumbnail: bnb, w: 1024, h: 648 },
   { title: "Webdesign Essentials", link: "https://finnvangronsveld.sinners.be", thumbnail: essentials, w: 1200, h: 3000 },
