@@ -1,5 +1,5 @@
 import { Check, Minus } from "lucide-react";
-import { comparison, packages, formatEuro, yearlyPrice } from "@/lib/site";
+import { comparison, packages } from "@/lib/site";
 
 /** Vergelijkingstabel van de drie pakketten (data uit site.ts). */
 const Cell = ({ v }: { v: string | boolean }) =>
@@ -35,11 +35,6 @@ const PackageComparison = () => (
                 className={`px-3 py-4 text-center align-bottom ${p.highlight ? "bg-muted" : ""}`}
               >
                 <span className="block text-lg font-normal text-foreground">{p.name}</span>
-                <span className="mt-1 block text-xs font-normal text-muted-foreground">
-                  {p.setupFrom ? "vanaf " : ""}
-                  {formatEuro(p.setup)} + {formatEuro(p.monthly)}/maand
-                </span>
-                <span className="mt-0.5 block text-xs font-normal text-muted-foreground">of {formatEuro(yearlyPrice(p))}/jaar, 1 maand gratis</span>
               </th>
             ))}
           </tr>

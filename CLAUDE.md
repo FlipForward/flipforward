@@ -48,7 +48,7 @@ Dit blok gaat voor op oudere regels verderop (donkere modus, Aceternity-hero, ve
   - Portfolio: `CometCard` (3D-tiltkaarten). Diensten/Over/Pakketten/Contact: `GlowingEffect`/`GlowCard` (rand die de muis volgt),
     Werkwijze: `Timeline`.
 - `src/components/ScrollShot.tsx` – screenshot die bij hover door de pagina scrolt (enkel `transform`, geen layout-animatie).
-- Portfolio (`Portfolio.tsx`): enkel deze vier, even grote kaarten in deze volgorde: Bavago (sinds 4/11/2026 op vraag van Finn in de plaats van Flippy; live op bavago.be (link https://bavago.be);
+- Portfolio (`Portfolio.tsx`): volgorde sinds 19/12/2026 (vraag Finn): DriverDash, finnvangronsveld.be, Ground Field, Bavago; ook in `FEATURED` en op `/website-laten-maken`. Oudere notitie: enkel deze vier, even grote kaarten in deze volgorde: Bavago (sinds 4/11/2026 op vraag van Finn in de plaats van Flippy; live op bavago.be (link https://bavago.be);
   in de hero op de grote plek rechts waar Flippy stond, Flippy op de vroegere plek van Feest Op Tafel), Ground Field
   (groundfield.flipforward.be, SHEQ-consultancy, Engelstalig), DriverDash, finnvangronsveld.be. `FEATURED` in `showcase.ts` volgt dezelfde lijst.
   Flippy staat enkel nog in de hero. `PeekingPets` (nu door geen kaart gebruikt, `peek: true` zet het terug aan): de vier figuurtjes (`src/assets/portfolio/flippy-pets/`, frames van de canvassen op flippy.flipforward.be, 4× nearest-neighbour)
@@ -125,8 +125,8 @@ Interne klantenadministratie voor Finn: lopende projecten, voortgang (vaste stap
 ## SEO & GEO
 - Doelzoekwoorden (lokaal, haalbaar): "webdesign Kempen/Retie", "website laten maken (Kempen)", "webdesigner + gemeente". Het
   nationale "webdesign bureau" is geen realistisch doel op korte termijn.
-- Homepage: titel/description in `index.html` bevatten "Webdesign Kempen" en "website laten maken". De H1 is het label boven de
-  slogan in `HeroCopy.tsx` ("Webdesign & website laten maken · Retie, Kempen"); de grote slogan is een <p>.
+- Homepage: titel/description in `index.html` bevatten "Webdesign Kempen" en "website laten maken". De H1 is de grote titel in
+  `Hero.tsx` ("Websites voor vakmannen en kmo's in de Kempen"). Geen eyebrows (kleine labels boven koppen) meer, op vraag van Finn (16/12/2026).
 - Landingspagina `/website-laten-maken` (`src/pages/WebsiteLatenMaken.tsx`): prijzen, wat erin zit, werkwijze, werk, regio, FAQ.
   Alles uit `site.ts`. JSON-LD: Organization + FAQ-subset + BreadcrumbList. Gelinkt vanuit footer en Diensten.
 - Werkregio: `business.towns` in `site.ts` (gemeenten in de structured data, FAQ, landingspagina, llms.txt). **Geen aparte pagina per

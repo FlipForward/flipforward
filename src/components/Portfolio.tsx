@@ -24,20 +24,6 @@ interface Project {
 
 const projects: Project[] = [
   {
-    title: "Bavago",
-    category: "Website · hydraulica en machinaal werk",
-    text: "Een atelier in Herentals met zeven specialiteiten, de merken die ze herstellen, vacatures en een aanvraagformulier waar klanten een foto van het typeplaatje bij steken.",
-    link: "https://bavago.be",
-    thumb: bavagoThumb,
-  },
-  {
-    title: "Ground Field",
-    category: "Website · SHEQ-consultancy",
-    text: "Een Engelstalige website voor een bureau in SHEQ-project- en interimmanagement, met de diensten, de sectoren en een track record in verschillende landen.",
-    link: "https://groundfield.flipforward.be",
-    thumb: groundfieldThumb,
-  },
-  {
     title: "DriverDash",
     category: "Eigen project · webapp",
     text: "Een webapp waarin chauffeurs een rit invoeren en meteen hun loon zien: uren, overuren, nachttoeslag en kilometervergoeding.",
@@ -50,6 +36,20 @@ const projects: Project[] = [
     text: "Mijn eigen portfolio als ruimtereis: elke sectie is een planeet, met overgangen tussen de pagina's.",
     link: "https://finnvangronsveld.be",
     thumb: finnThumb,
+  },
+  {
+    title: "Ground Field",
+    category: "Website · SHEQ-consultancy",
+    text: "Een Engelstalige website voor een bureau in SHEQ-project- en interimmanagement, met de diensten, de sectoren en een track record in verschillende landen.",
+    link: "https://groundfield.flipforward.be",
+    thumb: groundfieldThumb,
+  },
+  {
+    title: "Bavago",
+    category: "Website · hydraulica en machinaal werk",
+    text: "Een atelier in Herentals met zeven specialiteiten, de merken die ze herstellen, vacatures en een aanvraagformulier waar klanten een foto van het typeplaatje bij steken.",
+    link: "https://bavago.be",
+    thumb: bavagoThumb,
   },
 ];
 
@@ -75,7 +75,6 @@ const Portfolio = () => {
           <h2 id="portfolio-title" className="h-section">
             Werk
           </h2>
-          <p className="num pb-1 text-muted-foreground sm:pb-2 sm:text-lg">{String(projects.length).padStart(2, "0")} projecten</p>
         </Reveal>
 
         {/* Desktop: lijst met een voorbeeld dat de muis volgt */}

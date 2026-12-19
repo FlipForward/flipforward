@@ -42,8 +42,7 @@ const Footer = () => {
             </p>
           </div>
           <div>
-            <p>Ondernemingsnummer: {business.enterpriseNumber}</p>
-            <p>Btw: {business.vatNumber}</p>
+            <p>Ondernemings- en btw-nummer: {business.vatNumber}</p>
             <p>{business.vatNote}</p>
           </div>
           <div className="sm:text-right">
