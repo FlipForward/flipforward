@@ -16,7 +16,7 @@ const FAQ_KEYS = ["Wat is de minimale looptijd?", "Kan ik zelf teksten aanpassen
 
 const WebsiteLatenMaken = () => {
   const pageFaqs = faqs.filter((f) => FAQ_KEYS.includes(f.q));
-  const work = showcase.filter((s) => FEATURED.includes(s.title));
+  const work = FEATURED.map((t) => showcase.find((s) => s.title === t)!);
 
   return (
     <div className="relative min-h-screen">

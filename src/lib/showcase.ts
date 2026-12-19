@@ -40,4 +40,4 @@ export const showcase: ShowcaseItem[] = [
 export const projectAnchor = (title: string) => "project-" + title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /** Projecten die als case in het portfolio staan (de hero scrollt daarnaartoe in plaats van de site te openen). */
-export const FEATURED = ["Bavago", "Ground Field", "DriverDash", "finnvangronsveld.be"];
+export const FEATURED = ["DriverDash", "finnvangronsveld.be", "Ground Field", "Bavago"];
