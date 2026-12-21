@@ -2,9 +2,8 @@ import Reveal from "./motion/Reveal";
 
 interface Testimonial {
   quote: string;
+  /** Voornaam @ bedrijf, nooit de volledige naam (Finn, 21/12/2026), bv. "Tim @ Ground Field". */
   name: string;
-  /** Wie de persoon is t.o.v. het project, bv. "gebruiker van DriverDash". */
-  role: string;
   /** Waar de reactie oorspronkelijk stond (enkel voor ons, niet getoond). */
   source: string;
 }
@@ -17,8 +16,7 @@ const testimonials: Testimonial[] = [
   {
     quote:
       "Uitstekende tool, al geruime tijd in gebruik en telkens opnieuw tot op de komma nauwkeurig. Professioneel, overzichtelijk en bijzonder gebruiksvriendelijk. Een absolute aanrader! Knap werk, Finn.",
-    name: "Merlijn Boddaert",
-    role: "gebruiker van DriverDash",
+    name: "Merlijn @ Get Driven",
     source: "Reactie op Finns LinkedIn-post over DriverDash",
   },
 ];
@@ -41,7 +39,7 @@ const Testimonials = () => {
                 “{t.quote}”
               </blockquote>
               <figcaption className="mt-5 text-muted-foreground">
-                <span className="text-foreground">{t.name}</span>, {t.role}
+                <span className="text-foreground">{t.name}</span>
               </figcaption>
             </Reveal>
           ))}
