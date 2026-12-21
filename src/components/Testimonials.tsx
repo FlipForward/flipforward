@@ -1,6 +1,5 @@
-import { useRef } from "react";
+import { useState } from "react";
 import Reveal from "./motion/Reveal";
-import SwipeDots from "./SwipeDots";
 
 interface Testimonial {
   quote: string;
@@ -37,10 +36,114 @@ const testimonials: Testimonial[] = [
   },
 ];
 
-const Testimonials = () => {
-  const rij = useRef<HTMLUListElement>(null);
-  if (testimonials.length === 0) return null;
+type Stijl = "briefjes" | "chat" | "wissel";
+/** Tijdelijk: drie voorstellen, Finn kiest er één. */
+const STIJL = (import.meta.env.VITE_GETUIG_STIJL as Stijl | undefined) ?? "briefjes";
 
+const Initiaal = ({ naam, className = "" }: { naam: string; className?: string }) => (
+  <span aria-hidden="true" className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${className}`}>
+    {naam.charAt(0)}
+  </span>
+);
+
+/** Voorstel A: twee briefjes die een beetje scheef liggen en rechttrekken onder de muis. */
+const Briefjes = () => (
+  <ul className="grid gap-6 md:grid-cols-2 md:gap-10 lg:gap-14">
+    {testimonials.map((t, i) => (
+      <li
+        key={t.name}
+        className={`rounded-2xl border border-foreground/10 bg-[hsl(42_45%_96%)] p-6 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)] transition-transform duration-300 ease-out hover:rotate-0 motion-reduce:rotate-0 motion-reduce:transition-none sm:p-8 ${
+          i % 2 === 0 ? "-rotate-[1.5deg] md:mt-0" : "rotate-[1.2deg] md:mt-10"
+        }`}
+      >
+        <figure className="flex h-full flex-col">
+          <span aria-hidden="true" className="text-5xl leading-none text-primary">“</span>
+          <blockquote className="mt-2 flex-1 text-lg leading-relaxed">{t.quote}</blockquote>
+          <figcaption className="mt-6 flex items-center gap-3 border-t border-dashed border-foreground/20 pt-5">
+            <Initiaal naam={t.name} className="bg-foreground text-background" />
+            <span className="text-sm leading-snug">
+              <span className="block">{t.name}</span>
+              <span className="block text-muted-foreground">{t.role}</span>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+);
+
+/** Voorstel B: als berichtjes in een gesprek, afwisselend links en rechts. */
+const Chat = () => (
+  <ul className="mx-auto flex max-w-3xl flex-col gap-8">
+    {testimonials.map((t, i) => {
+      const rechts = i % 2 === 1;
+      return (
+        <li key={t.name} className={`flex items-end gap-3 ${rechts ? "flex-row-reverse" : ""}`}>
+          <Initiaal naam={t.name} className="bg-foreground text-background" />
+          <figure className={`max-w-[85%] ${rechts ? "text-right" : ""}`}>
+            <figcaption className="mb-2 text-sm">
+              {t.name} <span className="text-muted-foreground">· {t.role}</span>
+            </figcaption>
+            <blockquote
+              className={`rounded-3xl px-5 py-4 text-left leading-relaxed sm:px-6 sm:py-5 ${
+                rechts
+                  ? "rounded-br-md bg-primary text-primary-foreground"
+                  : "rounded-bl-md bg-foreground/[0.06]"
+              }`}
+            >
+              {t.quote}
+            </blockquote>
+          </figure>
+        </li>
+      );
+    })}
+  </ul>
+);
+
+/** Voorstel C: één donker vlak, één getuigenis tegelijk, wisselen met de namen. */
+const Wissel = () => {
+  const [nu, setNu] = useState(0);
+  const t = testimonials[nu];
+  return (
+    <div className="on-ink rounded-3xl p-6 sm:p-10 lg:p-12">
+      <div role="tablist" aria-label="Kies een getuigenis" className="flex flex-wrap gap-2">
+        {testimonials.map((x, i) => (
+          <button
+            key={x.name}
+            role="tab"
+            type="button"
+            aria-selected={i === nu}
+            onClick={() => setNu(i)}
+            className={`flex min-h-11 items-center gap-2 rounded-full border px-2 pr-4 text-sm transition-colors ${
+              i === nu
+                ? "border-[hsl(var(--ink-foreground))] bg-[hsl(var(--ink-foreground))] text-[hsl(var(--ink))]"
+                : "line hover:border-[hsl(var(--ink-foreground))]"
+            }`}
+          >
+            <Initiaal
+              naam={x.name}
+              className={`h-7 w-7 text-xs ${i === nu ? "bg-[hsl(var(--ink))] text-[hsl(var(--ink-foreground))]" : "bg-[hsl(var(--ink-foreground)/0.12)]"}`}
+            />
+            {x.name}
+          </button>
+        ))}
+      </div>
+      <figure key={t.name} role="tabpanel" className="mt-8 animate-in fade-in duration-500 motion-reduce:animate-none">
+        <blockquote className="max-w-[46ch] text-xl leading-snug tracking-[-0.01em] sm:text-2xl">
+          <span className="text-primary">“</span>
+          {t.quote}
+          <span className="text-primary">”</span>
+        </blockquote>
+        <figcaption className="soft mt-6 text-sm">
+          {t.name}, {t.role}
+        </figcaption>
+      </figure>
+    </div>
+  );
+};
+
+const Testimonials = () => {
+  if (testimonials.length === 0) return null;
   return (
     <section id="getuigenissen" aria-labelledby="getuigenissen-title" className="py-16 sm:py-24">
       <div className="wrap">
@@ -49,38 +152,8 @@ const Testimonials = () => {
             Wat anderen zeggen
           </h2>
         </Reveal>
-
         <Reveal className="mt-8 sm:mt-12">
-          <ul
-            ref={rij}
-            className="-mx-4 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-12 md:overflow-visible md:px-0 lg:gap-16 [&::-webkit-scrollbar]:hidden"
-          >
-            {testimonials.map((t) => (
-              <li key={t.name} className="w-[85%] shrink-0 snap-center border-t border-foreground pt-6 md:w-auto">
-                <figure className="flex h-full flex-col">
-                  <p aria-hidden="true" className="text-2xl leading-tight tracking-[-0.02em] sm:text-3xl">
-                    <span className="text-primary">“</span>
-                    {t.highlight}
-                    <span className="text-primary">”</span>
-                  </p>
-                  <blockquote className="mt-4 flex-1 leading-relaxed text-muted-foreground">{t.quote}</blockquote>
-                  <figcaption className="mt-6 flex items-center gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-foreground text-background"
-                    >
-                      {t.name.charAt(0)}
-                    </span>
-                    <span className="text-sm leading-snug">
-                      <span className="block">{t.name}</span>
-                      <span className="block text-muted-foreground">{t.role}</span>
-                    </span>
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-          <SwipeDots row={rij} labels={testimonials.map((t) => t.name)} className="mt-4 md:hidden" />
+          {STIJL === "chat" ? <Chat /> : STIJL === "wissel" ? <Wissel /> : <Briefjes />}
         </Reveal>
       </div>
     </section>
