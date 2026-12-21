@@ -235,3 +235,7 @@
   --input: 222 20% 18%;
   --ring: 10 89% 55%;
 }
+
+/* Voortgangsbalk onder de getuigenissen (Testimonials.tsx) */
+@keyframes testimonial-balk { from { width: 0; } to { width: 100%; } }
+.testimonial-balk { animation: testimonial-balk linear forwards; }
