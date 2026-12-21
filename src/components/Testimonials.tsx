@@ -2,7 +2,7 @@ import Reveal from "./motion/Reveal";
 
 interface Testimonial {
   quote: string;
-  /** Voornaam @ bedrijf, nooit de volledige naam (Finn, 21/12/2026), bv. "Tim @ Ground Field". */
+  /** Voornaam + rol bij het bedrijf, nooit de volledige naam (Finn, 21/12/2026), bv. "Tim, bedrijfsleider van Ground Field". */
   name: string;
   /** Waar de reactie oorspronkelijk stond (enkel voor ons, niet getoond). */
   source: string;
@@ -14,9 +14,14 @@ interface Testimonial {
  */
 const testimonials: Testimonial[] = [
   {
+    quote: "Goedkoop, snel, en de website ziet er echt goed uit.",
+    name: "Tim, bedrijfsleider van Ground Field",
+    source: "Wat Tim tegen Finn zei (21/12/2026), in één zin gegoten",
+  },
+  {
     quote:
       "Uitstekende tool, al geruime tijd in gebruik en telkens opnieuw tot op de komma nauwkeurig. Professioneel, overzichtelijk en bijzonder gebruiksvriendelijk. Een absolute aanrader! Knap werk, Finn.",
-    name: "Merlijn @ Get Driven",
+    name: "Merlijn, driver bij GetDriven",
     source: "Reactie op Finns LinkedIn-post over DriverDash",
   },
 ];
