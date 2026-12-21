@@ -14,9 +14,10 @@ interface Testimonial {
  */
 const testimonials: Testimonial[] = [
   {
-    quote: "Goedkoop, snel, en de website ziet er echt goed uit.",
+    quote:
+      "Wat een fijne ervaring om mijn website door Finn te laten bouwen! Je merkt meteen dat hij een jonge ondernemer is met veel passie en frisse ideeën. Geen vraag was te veel; hij werkt razendsnel en is ontzettend flexibel als er nog iets aangepast moest worden. Het resultaat mag er echt zijn. Mijn nieuwe site ziet er geweldig uit en ik krijg er nu al veel positieve reacties op!",
     name: "Tim, bedrijfsleider van Ground Field",
-    source: "Wat Tim tegen Finn zei (21/12/2026), in één zin gegoten",
+    source: "Letterlijk van Tim, via Finn (21/12/2026)",
   },
   {
     quote:
