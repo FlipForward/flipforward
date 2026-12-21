@@ -23,7 +23,7 @@ export interface ShowcaseItem {
 
 export const showcase: ShowcaseItem[] = [
   { title: "finnvangronsveld.be", link: "https://finnvangronsveld.be", thumbnail: finn, w: 1200, h: 3000 },
-  { title: "Ground Field", link: "https://groundfield.flipforward.be", thumbnail: groundfield, w: 1200, h: 3000 },
+  { title: "Ground Field", link: "https://www.ground-field.be", thumbnail: groundfield, w: 1200, h: 3000 },
   { title: "DriverDash", link: "https://driverdash.be", thumbnail: driverdash, w: 1200, h: 1498 },
   { title: "Bavago", link: "https://bavago.be", thumbnail: bavago, w: 1200, h: 3000 },
   { title: "ATLAZ", link: "https://atlazmusic.be", thumbnail: atlaz, w: 1200, h: 2121 },

@@ -41,7 +41,7 @@ const projects: Project[] = [
     title: "Ground Field",
     category: "Website · SHEQ-consultancy",
     text: "Een Engelstalige website voor een bureau in SHEQ-project- en interimmanagement, met de diensten, de sectoren en een track record in verschillende landen.",
-    link: "https://groundfield.flipforward.be",
+    link: "https://www.ground-field.be",
     thumb: groundfieldThumb,
   },
   {
