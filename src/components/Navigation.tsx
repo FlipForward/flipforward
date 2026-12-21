@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import Logo from "./Logo";
@@ -18,6 +18,13 @@ const Navigation = () => {
   // Op subpagina's linken de ankers terug naar de homepage.
   const href = (id: string) => (pathname === "/" ? `#${id}` : `/#${id}`);
   const close = () => setIsOpen(false);
+  // Esc sluit het gsm-menu
+  useEffect(() => {
+    if (!isOpen) return;
+    const key = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [isOpen]);
   // Op de homepage scrolt het logo naar boven (en haalt het anker uit de adresbalk); elders gaat het gewoon naar de homepage.
   const logoClick = (e: React.MouseEvent) => {
     close();

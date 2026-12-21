@@ -1,36 +1,49 @@
-import { Card } from "@/components/ui/card";
-import { Quote } from "lucide-react";
+import Reveal from "./motion/Reveal";
 
 interface Testimonial {
   quote: string;
   name: string;
-  company: string;
+  /** Wie de persoon is t.o.v. het project, bv. "gebruiker van DriverDash". */
+  role: string;
+  /** Waar de reactie oorspronkelijk stond (enkel voor ons, niet getoond). */
+  source: string;
 }
 
 /**
- * Alleen ECHTE getuigenissen, met akkoord van de klant.
+ * Alleen ECHTE getuigenissen, letterlijk overgenomen, met akkoord van de persoon.
  * Zolang deze lijst leeg is, wordt de sectie niet getoond.
  */
-const testimonials: Testimonial[] = [];
+const testimonials: Testimonial[] = [
+  {
+    quote:
+      "Uitstekende tool, al geruime tijd in gebruik en telkens opnieuw tot op de komma nauwkeurig. Professioneel, overzichtelijk en bijzonder gebruiksvriendelijk. Een absolute aanrader! Knap werk, Finn.",
+    name: "Merlijn Boddaert",
+    role: "gebruiker van DriverDash",
+    source: "Reactie op Finns LinkedIn-post over DriverDash",
+  },
+];
 
 const Testimonials = () => {
   if (testimonials.length === 0) return null;
 
   return (
-    <section id="getuigenissen" aria-labelledby="getuigenissen-title" className="py-16 sm:py-24 bg-background">
-      <div className="container mx-auto px-4 sm:px-6">
-        <h2 id="getuigenissen-title" className="text-3xl sm:text-4xl md:text-5xl font-bold mb-12 text-center">
-          Wat klanten <span className="text-accent">zeggen</span>
-        </h2>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
+    <section id="getuigenissen" aria-labelledby="getuigenissen-title" className="py-16 sm:py-28">
+      <div className="wrap grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <Reveal>
+          <h2 id="getuigenissen-title" className="h-section">
+            Wat anderen zeggen
+          </h2>
+        </Reveal>
+        <div className="grid gap-10">
           {testimonials.map((t) => (
-            <Card key={t.name} className="p-6 bg-gradient-card border-border">
-              <Quote className="h-6 w-6 text-accent" aria-hidden="true" />
-              <blockquote className="mt-4 text-foreground">“{t.quote}”</blockquote>
-              <p className="mt-4 text-sm text-muted-foreground">
-                <span className="font-semibold text-foreground">{t.name}</span>, {t.company}
-              </p>
-            </Card>
+            <Reveal as="figure" key={t.name} className="border-t border-border pt-6">
+              <blockquote className="max-w-[40rem] text-xl leading-snug tracking-[-0.01em] sm:text-2xl">
+                “{t.quote}”
+              </blockquote>
+              <figcaption className="mt-5 text-muted-foreground">
+                <span className="text-foreground">{t.name}</span>, {t.role}
+              </figcaption>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -4,7 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
  * Laat een blok zacht in beeld komen bij het scrollen. In de geprerenderde HTML is alles gewoon zichtbaar;
  * pas in de browser wordt wat nog onder de vouw staat even verborgen en bij het binnenkomen getoond.
  */
-const Reveal = ({ children, className, delay = 0, as: Tag = "div" }: { children: ReactNode; className?: string; delay?: number; as?: "div" | "li" }) => {
+const Reveal = ({ children, className, delay = 0, as: Tag = "div" }: { children: ReactNode; className?: string; delay?: number; as?: "div" | "li" | "figure" }) => {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {

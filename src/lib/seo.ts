@@ -46,7 +46,7 @@ export function jsonLd() {
     logo: `${SITE_URL}/icon-512.png`,
     image: `${SITE_URL}/og-image.png?v=2`,
     description:
-      "Webbureau uit Retie dat websites bouwt en onderhoudt voor kmo's en zelfstandigen in de Kempen, als abonnement (Website as a Service).",
+      "Webbureau uit Retie dat websites bouwt en onderhoudt voor kmo's, zelfstandigen en verenigingen in de Kempen, als abonnement (Website as a Service).",
     email: business.email,
     founder: {
       "@type": "Person",
@@ -191,7 +191,7 @@ export function llmsTxt() {
 
   return `# FlipForward
 
-> FlipForward is een webbureau en webdesigner uit Retie (België) dat websites bouwt én onderhoudt voor kmo's en zelfstandigen in de Kempen (o.a. ${business.towns.join(", ")}) en de provincie Antwerpen. Het model is "Website as a Service": een eenmalige opstartkost plus een vast maandbedrag voor hosting, onderhoud en aanpassingen.
+> FlipForward is een webbureau en webdesigner uit Retie (België) dat websites bouwt én onderhoudt voor kmo's, zelfstandigen en verenigingen in de Kempen (o.a. ${business.towns.join(", ")}) en de provincie Antwerpen. Het model is "Website as a Service": een eenmalige opstartkost plus een vast maandbedrag voor hosting, onderhoud en aanpassingen.
 
 ## Bedrijf
 - Naam: ${business.name} (handelsnaam van ${business.owner}, ${business.legalForm})

@@ -32,6 +32,16 @@ Dit blok gaat voor op oudere regels verderop (donkere modus, Aceternity-hero, ve
   boven" rechtsonder (`ScrollToTop`, op de homepage en `/website-laten-maken`): verschijnt na één schermhoogte en verdwijnt
   zolang het contactformulier in beeld is. Doorveren op gsm: `html:has(footer.on-ink)` is inktzwart (kleur van de footer) en
   `body::before` houdt de bovenkant papierwit; niet op een echte iPhone nagekeken.
+- **Gsm-ronde (21/12/2026):** swipe-rijen (Werk, Prijzen) hebben bolletjes (`SwipeDots.tsx`, tik = naar die kaart); de
+  prijsrij start echt op Business (vroeger gaf `offsetLeft` 0 zolang `Reveal` de kaart verschoof, dus startte ze op Start);
+  de werkkaarten tonen op gsm ook de beschrijving; op `/website-laten-maken` staat op gsm per pakket wat erin zit (de tabel
+  staat pas vanaf md); footerlinks zijn op gsm ± 44 px hoog; Esc sluit het gsm-menu. Getest op 320, 390 en 768 px.
+- **Inhoudsaudit (21/12/2026, Finn: "alles wat je zo kan fixen mag je fixen"):** overal "ik" (geen "we/jullie": eenmanszaak),
+  gewone woorden in de pakketten (geen SEO/GEO/CMS/uptime; vaktaal enkel nog in de vergelijkingstabel op `/website-laten-maken`),
+  een zin resultaat in de hero, onderhoud concreet in stap 4, vier nieuwe vragen (gratis voorbeeld, al een site, wat aanleveren,
+  waarom niet Wix), en op gsm de zwevende knop "Vraag een gratis voorbeeld" (`MobileCta.tsx`, enkel homepage, na de hero, weg
+  bij het contactformulier). Getuigenis van Merlijn Boddaert (letterlijk uit een reactie op Finns LinkedIn-post over DriverDash, Finns keuze) staat in `Testimonials.tsx`; Merlijn nog om akkoord vragen vóór merge. Nog open: een getuigenis van Bavago (mailconcept aan Bart staat in Gmail) en van Tim (Ground Field), resultaten per case,
+  Google Bedrijfsprofiel.
 - `/admin` houdt zijn donkere kleuren via het `.dark`-blok onderaan `index.css`.
 - De preview in de Claude-app vindt `.claude/launch.json` van deze map niet als de sessie elders startte: dan `npx vite --port 8080`.
 
@@ -48,7 +58,7 @@ Dit blok gaat voor op oudere regels verderop (donkere modus, Aceternity-hero, ve
   - Portfolio: `CometCard` (3D-tiltkaarten). Diensten/Over/Pakketten/Contact: `GlowingEffect`/`GlowCard` (rand die de muis volgt),
     Werkwijze: `Timeline`.
 - `src/components/ScrollShot.tsx` – screenshot die bij hover door de pagina scrolt (enkel `transform`, geen layout-animatie).
-- Portfolio (`Portfolio.tsx`): volgorde sinds 19/12/2026 (vraag Finn): DriverDash, finnvangronsveld.be, Ground Field, Bavago; ook in `FEATURED` en op `/website-laten-maken`. Oudere notitie: enkel deze vier, even grote kaarten in deze volgorde: Bavago (sinds 4/11/2026 op vraag van Finn in de plaats van Flippy; live op bavago.be (link https://bavago.be);
+- Portfolio (`Portfolio.tsx`): volgorde sinds 21/12/2026 (audit, Finn: "alles wat je kan fixen mag je fixen"): klanten eerst: Bavago, Ground Field, DriverDash, finnvangronsveld.be; ook in `FEATURED` en op `/website-laten-maken` (daar linken de kaarten nu naar de echte sites). Daarvoor (19/12): DriverDash, finnvangronsveld.be, Ground Field, Bavago. Oudere notitie: enkel deze vier, even grote kaarten in deze volgorde: Bavago (sinds 4/11/2026 op vraag van Finn in de plaats van Flippy; live op bavago.be (link https://bavago.be);
   in de hero op de grote plek rechts waar Flippy stond, Flippy op de vroegere plek van Feest Op Tafel), Ground Field
   (www.ground-field.be, live sinds 21/12/2026, SHEQ-consultancy, Engelstalig), DriverDash, finnvangronsveld.be. `FEATURED` in `showcase.ts` volgt dezelfde lijst.
   Flippy staat enkel nog in de hero. `PeekingPets` (nu door geen kaart gebruikt, `peek: true` zet het terug aan): de vier figuurtjes (`src/assets/portfolio/flippy-pets/`, frames van de canvassen op flippy.flipforward.be, 4× nearest-neighbour)
@@ -126,7 +136,7 @@ Interne klantenadministratie voor Finn: lopende projecten, voortgang (vaste stap
 - Doelzoekwoorden (lokaal, haalbaar): "webdesign Kempen/Retie", "website laten maken (Kempen)", "webdesigner + gemeente". Het
   nationale "webdesign bureau" is geen realistisch doel op korte termijn.
 - Homepage: titel/description in `index.html` bevatten "Webdesign Kempen" en "website laten maken". De H1 is de grote titel in
-  `Hero.tsx` ("Websites voor vakmannen en kmo's in de Kempen"). Geen eyebrows (kleine labels boven koppen) meer, op vraag van Finn (16/12/2026).
+  `Hero.tsx` ("Websites voor vakmannen, kmo's en verenigingen in de Kempen", Finn 21/12/2026: ook voor bv. een kerkgemeenschap). Geen eyebrows (kleine labels boven koppen) meer, op vraag van Finn (16/12/2026).
 - Landingspagina `/website-laten-maken` (`src/pages/WebsiteLatenMaken.tsx`): prijzen, wat erin zit, werkwijze, werk, regio, FAQ.
   Alles uit `site.ts`. JSON-LD: Organization + FAQ-subset + BreadcrumbList. Gelinkt vanuit footer en Diensten.
 - Werkregio: `business.towns` in `site.ts` (gemeenten in de structured data, FAQ, landingspagina, llms.txt). **Geen aparte pagina per

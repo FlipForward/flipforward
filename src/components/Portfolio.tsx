@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import Reveal from "./motion/Reveal";
+import SwipeDots from "./SwipeDots";
 import { projectAnchor } from "@/lib/showcase";
 import finnThumb from "@/assets/portfolio/finn-thumb.webp";
 import driverdashThumb from "@/assets/portfolio/driverdash-thumb.webp";
@@ -24,6 +25,20 @@ interface Project {
 
 const projects: Project[] = [
   {
+    title: "Bavago",
+    category: "Website · hydraulica en machinaal werk",
+    text: "Een atelier in Herentals met zeven specialiteiten, de merken die ze herstellen, vacatures en een aanvraagformulier waar klanten een foto van het typeplaatje bij steken.",
+    link: "https://bavago.be",
+    thumb: bavagoThumb,
+  },
+  {
+    title: "Ground Field",
+    category: "Website · SHEQ-consultancy",
+    text: "Een Engelstalige website voor een bureau in SHEQ-project- en interimmanagement, met de diensten, de sectoren en een track record in verschillende landen.",
+    link: "https://www.ground-field.be",
+    thumb: groundfieldThumb,
+  },
+  {
     title: "DriverDash",
     category: "Eigen project · webapp",
     text: "Een webapp waarin chauffeurs een rit invoeren en meteen hun loon zien: uren, overuren, nachttoeslag en kilometervergoeding.",
@@ -37,24 +52,11 @@ const projects: Project[] = [
     link: "https://finnvangronsveld.be",
     thumb: finnThumb,
   },
-  {
-    title: "Ground Field",
-    category: "Website · SHEQ-consultancy",
-    text: "Een Engelstalige website voor een bureau in SHEQ-project- en interimmanagement, met de diensten, de sectoren en een track record in verschillende landen.",
-    link: "https://www.ground-field.be",
-    thumb: groundfieldThumb,
-  },
-  {
-    title: "Bavago",
-    category: "Website · hydraulica en machinaal werk",
-    text: "Een atelier in Herentals met zeven specialiteiten, de merken die ze herstellen, vacatures en een aanvraagformulier waar klanten een foto van het typeplaatje bij steken.",
-    link: "https://bavago.be",
-    thumb: bavagoThumb,
-  },
 ];
 
 const Portfolio = () => {
   const list = useRef<HTMLUListElement>(null);
+  const rij = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState<number | null>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -122,7 +124,7 @@ const Portfolio = () => {
         </ul>
 
         {/* Gsm en tablet: kaarten om door te swipen */}
-        <ul className="snap-row -mx-4 px-4 sm:-mx-8 sm:px-8 lg:hidden">
+        <ul ref={rij} className="snap-row -mx-4 px-4 sm:-mx-8 sm:px-8 lg:hidden">
           {projects.map((p, i) => (
             <li key={p.title} className="w-[82vw] max-w-[26rem] shrink-0 snap-center">
               <a href={p.link} target="_blank" rel="noopener" className="relative block">
@@ -131,12 +133,14 @@ const Portfolio = () => {
                   <span className="text-2xl tracking-[-0.02em]">{p.title}</span>
                   <span className="num text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
                 </span>
-                <span className="mt-1 block text-[15px] text-muted-foreground">{p.category}</span>
+                <span className="mt-1 block text-[15px] text-foreground">{p.category}</span>
+                <span className="mt-2 block text-[15px] leading-relaxed text-muted-foreground">{p.text}</span>
                 <span className="sr-only">(opent de site in een nieuw tabblad)</span>
               </a>
             </li>
           ))}
         </ul>
+        <SwipeDots row={rij} labels={projects.map((p) => p.title)} className="mt-3 lg:hidden" />
       </div>
     </section>
   );
