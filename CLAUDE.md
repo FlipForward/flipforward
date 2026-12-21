@@ -40,7 +40,7 @@ Dit blok gaat voor op oudere regels verderop (donkere modus, Aceternity-hero, ve
   gewone woorden in de pakketten (geen SEO/GEO/CMS/uptime; vaktaal enkel nog in de vergelijkingstabel op `/website-laten-maken`),
   een zin resultaat in de hero, onderhoud concreet in stap 4, vier nieuwe vragen (gratis voorbeeld, al een site, wat aanleveren,
   waarom niet Wix), en op gsm de zwevende knop "Vraag een gratis voorbeeld" (`MobileCta.tsx`, enkel homepage, na de hero, weg
-  bij het contactformulier). Nog open: een getuigenis van Bavago (mailconcept aan Bart staat in Gmail), resultaten per case,
+  bij het contactformulier). Getuigenis van Merlijn Boddaert (letterlijk uit een reactie op Finns LinkedIn-post over DriverDash, Finns keuze) staat in `Testimonials.tsx`; Merlijn nog om akkoord vragen vóór merge. Nog open: een getuigenis van Bavago (mailconcept aan Bart staat in Gmail) en van Tim (Ground Field), resultaten per case,
   Google Bedrijfsprofiel.
 - `/admin` houdt zijn donkere kleuren via het `.dark`-blok onderaan `index.css`.
 - De preview in de Claude-app vindt `.claude/launch.json` van deze map niet als de sessie elders startte: dan `npx vite --port 8080`.
