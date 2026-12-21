@@ -8,6 +8,7 @@ import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
+import MobileCta from "@/components/MobileCta";
 
 /** Homepage: hero, werk, prijzen, wie en hoe, vragen, contact. */
 const Index = () => (
@@ -23,6 +24,7 @@ const Index = () => (
       <Contact />
     </main>
     <Footer />
+    <MobileCta />
     <ScrollToTop />
   </div>
 );

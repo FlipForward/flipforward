@@ -15,7 +15,7 @@ const OP_KAART = ["Ideaal voor", "Aantal pagina's"];
  * bewust geen aparte pagina per gemeente (dat ziet Google als doorway pages).
  * Alle cijfers en teksten komen uit site.ts, zodat ze gelijk lopen met de homepage.
  */
-const FAQ_KEYS = ["Wat is de minimale looptijd?", "Kan ik zelf teksten aanpassen?", "Van wie is het domein?"];
+const FAQ_KEYS = ["Wat is het gratis voorbeeld?", "Ik heb al een website. Wat dan?", "Wat is de minimale looptijd?", "Kan ik zelf teksten aanpassen?", "Van wie is het domein?"];
 
 const WebsiteLatenMaken = () => {
   const pageFaqs = faqs.filter((f) => FAQ_KEYS.includes(f.q));
@@ -95,7 +95,7 @@ const WebsiteLatenMaken = () => {
             </h2>
             <p className="mt-4 text-muted-foreground">
               Elke website is mobielvriendelijk, snel en in orde met de wet (privacyverklaring en wettelijke bedrijfsgegevens). Daarnaast
-              regelen we in elk pakket:
+              regel ik in elk pakket:
             </p>
             <ul className="mt-6 grid border-t border-border sm:grid-cols-2 sm:gap-x-10">
               {includedInAll.map((item) => (
@@ -132,20 +132,18 @@ const WebsiteLatenMaken = () => {
           {/* Recent werk */}
           <section aria-labelledby="werk-title" className="mt-20">
             <h2 id="werk-title" className="text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.08] tracking-[-0.025em]">
-              Websites die we maakten
+              Websites die ik maakte
             </h2>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2">
               {work.map((w) => (
                 <li key={w.title}>
-                  <a
-                    href="/#portfolio"
-                    className="group block"
-                  >
+                  <a href={w.link ?? "/#portfolio"} target={w.link ? "_blank" : undefined} rel={w.link ? "noopener" : undefined} className="group block">
                     <img src={w.thumbnail} alt={`Website ${w.title}`} width={w.w} height={w.h} loading="lazy" decoding="async" className="aspect-[16/10] w-full rounded-2xl bg-muted object-cover object-top" />
                     <span className="flex items-center justify-between pt-3 text-lg">
                       {w.title}
                       <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                     </span>
+                    {w.link && <span className="sr-only">(opent de site in een nieuw tabblad)</span>}
                   </a>
                 </li>
               ))}
@@ -158,8 +156,8 @@ const WebsiteLatenMaken = () => {
               Webdesign in heel de Kempen
             </h2>
             <p className="mt-4 text-muted-foreground">
-              FlipForward is gevestigd in {business.city}. We werken vooral voor ondernemers in de buurt, zodat we makkelijk eens kunnen
-              langskomen om je zaak en je klanten te leren kennen. Je kan bij ons terecht vanuit onder meer:
+              FlipForward is gevestigd in {business.city}. Ik werk vooral voor ondernemers in de buurt, zodat ik makkelijk eens kan
+              langskomen om je zaak en je klanten te leren kennen. Je kan bij mij terecht vanuit onder meer:
             </p>
             <p className="mt-4 text-lg">{business.towns.join(", ")}.</p>
             <p className="mt-4 text-sm text-muted-foreground">Ook verder in de provincie Antwerpen en de rest van Vlaanderen.</p>

@@ -25,6 +25,20 @@ interface Project {
 
 const projects: Project[] = [
   {
+    title: "Bavago",
+    category: "Website · hydraulica en machinaal werk",
+    text: "Een atelier in Herentals met zeven specialiteiten, de merken die ze herstellen, vacatures en een aanvraagformulier waar klanten een foto van het typeplaatje bij steken.",
+    link: "https://bavago.be",
+    thumb: bavagoThumb,
+  },
+  {
+    title: "Ground Field",
+    category: "Website · SHEQ-consultancy",
+    text: "Een Engelstalige website voor een bureau in SHEQ-project- en interimmanagement, met de diensten, de sectoren en een track record in verschillende landen.",
+    link: "https://www.ground-field.be",
+    thumb: groundfieldThumb,
+  },
+  {
     title: "DriverDash",
     category: "Eigen project · webapp",
     text: "Een webapp waarin chauffeurs een rit invoeren en meteen hun loon zien: uren, overuren, nachttoeslag en kilometervergoeding.",
@@ -37,20 +51,6 @@ const projects: Project[] = [
     text: "Mijn eigen portfolio als ruimtereis: elke sectie is een planeet, met overgangen tussen de pagina's.",
     link: "https://finnvangronsveld.be",
     thumb: finnThumb,
-  },
-  {
-    title: "Ground Field",
-    category: "Website · SHEQ-consultancy",
-    text: "Een Engelstalige website voor een bureau in SHEQ-project- en interimmanagement, met de diensten, de sectoren en een track record in verschillende landen.",
-    link: "https://www.ground-field.be",
-    thumb: groundfieldThumb,
-  },
-  {
-    title: "Bavago",
-    category: "Website · hydraulica en machinaal werk",
-    text: "Een atelier in Herentals met zeven specialiteiten, de merken die ze herstellen, vacatures en een aanvraagformulier waar klanten een foto van het typeplaatje bij steken.",
-    link: "https://bavago.be",
-    thumb: bavagoThumb,
   },
 ];
 

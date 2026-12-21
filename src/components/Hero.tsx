@@ -26,8 +26,8 @@ const Hero = () => {
 
         <div className="fade-up mt-8 grid gap-8 sm:mt-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <p className="max-w-[34rem] text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            Ik bouw je website en hou ze daarna bij, voor een vaste prijs: vanaf {formatEuro(start.setup)} opstart en{" "}
-            {formatEuro(start.monthly)} per maand.
+            Een website waarmee klanten uit je buurt je vinden en meteen een aanvraag sturen. Ik bouw ze en hou ze daarna bij, voor een
+            vaste prijs: vanaf {formatEuro(start.setup)} opstart en {formatEuro(start.monthly)} per maand.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Magnetic className="w-full sm:w-auto">

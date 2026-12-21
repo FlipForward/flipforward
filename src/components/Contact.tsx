@@ -75,7 +75,7 @@ const Contact = () => {
             Vertel over je zaak
           </h2>
           <p className="soft mt-6 max-w-[30rem] text-lg leading-relaxed sm:text-xl">
-            Je krijgt binnen 2 werkdagen antwoord, en als je wil eerst een gratis voorbeeld van je nieuwe site.
+            Je krijgt binnen 2 werkdagen antwoord, en als je wil eerst een gratis voorbeeld van je nieuwe site, met je eigen diensten en foto's. Je zit nergens aan vast.
           </p>
           <div className="mt-8 sm:mt-10">
             <Magnetic>
@@ -153,7 +153,7 @@ const Contact = () => {
               </div>
 
               <p className="soft text-sm">
-                Velden met * zijn verplicht. We gebruiken je gegevens alleen om je aanvraag te beantwoorden, zoals beschreven in onze{" "}
+                Velden met * zijn verplicht. Ik gebruik je gegevens alleen om je aanvraag te beantwoorden, zoals beschreven in de{" "}
                 <Link to="/privacyverklaring" className="underline underline-offset-4">
                   privacyverklaring
                 </Link>

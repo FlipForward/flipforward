@@ -67,7 +67,7 @@ export const packages: Package[] = [
     features: [
       "Mobielvriendelijk design",
       "Contactformulier",
-      "Basis-SEO",
+      "Goed vindbaar in Google",
       "Kleine aanpassingen tot 30 min/maand",
     ],
     legal: ["Privacyverklaring", "Wettelijke bedrijfsgegevens"],
@@ -83,8 +83,8 @@ export const packages: Package[] = [
     features: [
       "Alles uit Start",
       "Meertalig (tot 2 talen)",
-      "Zelf teksten aanpassen (CMS)",
-      "SEO & vindbaarheid in AI-zoekmachines (GEO)",
+      "Zelf teksten aanpassen",
+      "Gevonden in Google én in ChatGPT en co.",
       "Google Bedrijfsprofiel",
     ],
     legal: ["Privacyverklaring", "Wettelijke bedrijfsgegevens"],
@@ -97,7 +97,7 @@ export const packages: Package[] = [
   {
     id: "pro",
     name: "Pro",
-    audience: "B2B, meertalig, met catalogus",
+    audience: "Bedrijven met een assortiment of meerdere talen",
     pages: "Pagina's op maat",
     features: [
       "Alles uit Business",
@@ -124,7 +124,7 @@ export const comparison: { label: string; values: [string | boolean, string | bo
   { label: "Talen", values: ["1", "Tot 2", "3–4"] },
   { label: "Aanpassingen inbegrepen", values: ["30 min/maand", "1 u/maand", "2 u/maand"] },
   { label: "Zelf teksten aanpassen (CMS)", values: [false, true, true] },
-  { label: "Vindbaarheid", values: ["Basis-SEO", "SEO + AI-zoekmachines", "SEO + AI-zoekmachines"] },
+  { label: "Vindbaarheid", values: ["Goed vindbaar in Google", "SEO + AI-zoekmachines", "SEO + AI-zoekmachines"] },
   { label: "Google Bedrijfsprofiel", values: [false, true, true] },
   { label: "Catalogus / assortiment", values: [false, false, true] },
   { label: "Offerte-aanvraag & vacatures", values: [false, false, true] },
@@ -135,11 +135,11 @@ export const comparison: { label: string; values: [string | boolean, string | bo
 export const includedInAll = [
   "Domeinnaam",
   "Hosting",
-  "SSL-certificaat",
+  "SSL-certificaat (het slotje)",
   "Back-ups",
   "Updates",
   "Beveiliging",
-  "Uptime-monitoring",
+  "Een seintje als je site plat ligt",
 ];
 
 export interface AddOn {
@@ -178,11 +178,11 @@ export const steps = [
   },
   {
     title: "Bouw",
-    text: "We bouwen je website in ± 2–6 weken, afhankelijk van het pakket en het aanleveren van teksten en beelden.",
+    text: "Ik bouw je website in ± 2–6 weken, afhankelijk van het pakket en van hoe snel teksten en beelden klaar zijn.",
   },
   {
     title: "Live + onderhoud",
-    text: "Je site gaat live op je eigen domein. Daarna volgt het onderhoud.",
+    text: "Je site gaat live op je eigen domein. Daarna hou ik ze elke maand in orde: updates, back-ups, beveiliging en je aanpassingen (30 min, 1 u of 2 u per maand, volgens je pakket).",
   },
 ];
 
@@ -190,6 +190,10 @@ export const steps = [
 const formatEuroText = (n: number) => "€ " + n.toLocaleString("nl-BE", { maximumFractionDigits: 0 });
 
 export const faqs = [
+  {
+    q: "Wat is het gratis voorbeeld?",
+    a: "Ik maak een voorbeeld van je nieuwe website met je eigen diensten, foto's en gegevens, meestal binnen een paar dagen. Het staat afgeschermd voor Google en is enkel voor jou. Het kost niets en je zit nergens aan vast.",
+  },
   {
     q: "Wat kost een website laten maken?",
     a: `Bij FlipForward betaal je een eenmalige opstartkost en daarna een vast bedrag per maand voor hosting, onderhoud en aanpassingen: ${packages
@@ -208,6 +212,18 @@ export const faqs = [
     a: "Meestal 2 tot 6 weken, afhankelijk van het pakket en van hoe snel teksten en beelden klaar zijn.",
   },
   {
+    q: "Ik heb al een website. Wat dan?",
+    a: "Dan vertrek ik van wat er al staat: je teksten, foto's en wat goed werkt. Je houdt je domeinnaam; de nieuwe site komt pas online als jij ze goedkeurt.",
+  },
+  {
+    q: "Wat moet ik zelf aanleveren?",
+    a: "Je logo als je er een hebt, foto's van je werk en een paar zinnen over wat je doet. Met de teksten help ik je. Geen goede foto's? Dan kan ik langskomen voor een fotoshoot (€ 200).",
+  },
+  {
+    q: "Waarom niet zelf met Wix of Jimdo?",
+    a: "Dat kan, maar dan doe je alles zelf: het ontwerp, de teksten, gevonden worden in Google en de updates. Bij mij betaal je een vaste prijs en heb je er geen werk aan: je stuurt een mail en ik pas het aan.",
+  },
+  {
     q: "Wat is de minimale looptijd?",
     a: `12 maanden vanaf de livegang. Daarna is je abonnement maandelijks opzegbaar. Bij huren zonder opstartkost is dat ${RENT_MONTHS} maanden vanaf je akkoord.`,
   },
@@ -217,7 +233,7 @@ export const faqs = [
   },
   {
     q: "Van wie is het domein?",
-    a: "Het domein staat op naam van de klant. Wij regelen de registratie en het technische beheer.",
+    a: "Het domein staat op jouw naam. Ik regel de registratie en het technische beheer.",
   },
   {
     q: "Wat als ik wil stoppen?",
@@ -225,11 +241,11 @@ export const faqs = [
   },
   {
     q: "Kan ik zelf teksten aanpassen?",
-    a: "Ja, vanaf het Business-pakket via een eenvoudig beheersysteem (CMS). In het Start-pakket voeren wij kleine aanpassingen voor je uit.",
+    a: "Ja, vanaf het Business-pakket, via een eenvoudig beheersysteem. In het Start-pakket stuur je me een mail en pas ik het voor je aan.",
   },
   {
-    q: "Werken jullie ook buiten Retie?",
-    a: "Ja. We bouwen websites voor ondernemers in heel de Kempen, zoals in Dessel, Arendonk, Mol, Geel, Kasterlee, Turnhout, Herentals en Balen, en ook verder in de provincie Antwerpen en Vlaanderen.",
+    q: "Werk je ook buiten Retie?",
+    a: "Ja. Ik bouw websites voor ondernemers in heel de Kempen, zoals in Dessel, Arendonk, Mol, Geel, Kasterlee, Turnhout, Herentals en Balen, en ook verder in de provincie Antwerpen en Vlaanderen.",
   },
   {
     q: "Zijn de prijzen inclusief btw?",
