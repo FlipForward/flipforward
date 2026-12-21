@@ -1,11 +1,14 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import PackageComparison from "@/components/PackageComparison";
-import { business, packages, includedInAll, steps, faqs, formatEuro, yearlyPrice, PRICE_NOTE, RENT_MONTHS } from "@/lib/site";
+import { business, packages, comparison, includedInAll, steps, faqs, formatEuro, yearlyPrice, PRICE_NOTE, RENT_MONTHS } from "@/lib/site";
 import { showcase, FEATURED } from "@/lib/showcase";
+
+/** Rijen van de vergelijking die de pakketkaart al toont (doelgroep, pagina's). */
+const OP_KAART = ["Ideaal voor", "Aantal pagina's"];
 
 /**
  * Landingspagina voor "website laten maken" (+ Kempen/regio). Eén echte, inhoudelijke pagina;
@@ -46,7 +49,7 @@ const WebsiteLatenMaken = () => {
               Wat kost een website laten maken?
             </h2>
             <ul className="mt-8 grid gap-4 md:grid-cols-3">
-              {packages.map((p) => (
+              {packages.map((p, i) => (
                 <li key={p.id}>
                   <div className="h-full rounded-3xl bg-card p-6">
                     <h3 className="text-2xl tracking-[-0.02em]">{p.name}</h3>
@@ -59,6 +62,20 @@ const WebsiteLatenMaken = () => {
                     <p className="num mt-3 text-lg">+ {formatEuro(p.monthly)} per maand</p>
                     <p className="num text-sm text-muted-foreground">of {formatEuro(yearlyPrice(p))} per jaar, 1 maand gratis</p>
                     <p className="mt-5 border-t border-border pt-4 text-[15px]">{p.pages}</p>
+                    {/* Gsm: de vergelijkingstabel staat pas vanaf md, dus hier wat er per pakket in zit */}
+                    <ul className="mt-3 space-y-2 text-[15px] md:hidden">
+                      {comparison
+                        .filter((r) => !OP_KAART.includes(r.label) && r.values[i] !== false)
+                        .map((r) => (
+                          <li key={r.label} className="flex gap-3">
+                            <Check className="mt-1 h-4 w-4 shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
+                            <span>
+                              {r.label}
+                              {r.values[i] !== true && <span className="text-muted-foreground">: {r.values[i]}</span>}
+                            </span>
+                          </li>
+                        ))}
+                    </ul>
                   </div>
                 </li>
               ))}

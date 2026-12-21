@@ -32,6 +32,10 @@ Dit blok gaat voor op oudere regels verderop (donkere modus, Aceternity-hero, ve
   boven" rechtsonder (`ScrollToTop`, op de homepage en `/website-laten-maken`): verschijnt na één schermhoogte en verdwijnt
   zolang het contactformulier in beeld is. Doorveren op gsm: `html:has(footer.on-ink)` is inktzwart (kleur van de footer) en
   `body::before` houdt de bovenkant papierwit; niet op een echte iPhone nagekeken.
+- **Gsm-ronde (21/12/2026):** swipe-rijen (Werk, Prijzen) hebben bolletjes (`SwipeDots.tsx`, tik = naar die kaart); de
+  prijsrij start echt op Business (vroeger gaf `offsetLeft` 0 zolang `Reveal` de kaart verschoof, dus startte ze op Start);
+  de werkkaarten tonen op gsm ook de beschrijving; op `/website-laten-maken` staat op gsm per pakket wat erin zit (de tabel
+  staat pas vanaf md); footerlinks zijn op gsm ± 44 px hoog; Esc sluit het gsm-menu. Getest op 320, 390 en 768 px.
 - `/admin` houdt zijn donkere kleuren via het `.dark`-blok onderaan `index.css`.
 - De preview in de Claude-app vindt `.claude/launch.json` van deze map niet als de sessie elders startte: dan `npx vite --port 8080`.
 

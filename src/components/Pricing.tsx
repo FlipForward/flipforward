@@ -3,6 +3,7 @@ import { Check } from "lucide-react";
 import { packages, includedInAll, addOns, formatEuro, yearlyPrice, rentYearly, RENT_MONTHS } from "@/lib/site";
 import { selectPackage } from "@/lib/selectPackage";
 import Reveal from "./motion/Reveal";
+import SwipeDots from "./SwipeDots";
 
 /** "Domeinnaam, hosting, SSL-certificaat, …" als lopende zin. */
 const inbegrepen = includedInAll.map((x) => (x.startsWith("SSL") ? x : x.toLowerCase()));
@@ -16,7 +17,8 @@ const Pricing = () => {
     const el = rij.current;
     const kaart = el?.querySelector<HTMLElement>(`[data-pakket="${packages.find((p) => p.highlight)?.id}"]`);
     if (!el || !kaart || el.scrollWidth <= el.clientWidth) return;
-    el.scrollLeft = kaart.offsetLeft - (el.clientWidth - kaart.clientWidth) / 2;
+    // Niet offsetLeft: zolang Reveal de kaart nog verschuift (transform), telt die vanaf de kaart zelf en gaf dat 0.
+    el.scrollLeft = kaart.getBoundingClientRect().left - el.getBoundingClientRect().left + el.scrollLeft - (el.clientWidth - kaart.clientWidth) / 2;
   }, []);
 
   return (
@@ -76,6 +78,7 @@ const Pricing = () => {
             );
           })}
         </div>
+        <SwipeDots row={rij} labels={packages.map((p) => p.name)} className="mt-3 lg:hidden" />
 
         <Reveal className="mt-10 grid gap-10 sm:mt-16 lg:grid-cols-3 lg:gap-12">
           <div>

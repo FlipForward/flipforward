@@ -3,6 +3,8 @@ import Logo from "./Logo";
 import { business } from "@/lib/site";
 
 const linkClass = "ff-link";
+// Op gsm een tikvlak van ± 44 px hoog; de onderlijn blijft onder de tekst.
+const navClass = "ff-link max-md:py-2.5 max-md:after:bottom-2";
 
 /** Wettelijke vermeldingen volgens WER art. XII.6. */
 const Footer = () => {
@@ -17,17 +19,17 @@ const Footer = () => {
             <span className="text-lg font-medium tracking-[-0.01em]">FlipForward</span>
           </Link>
 
-          <nav aria-label="Juridisch" className="flex flex-wrap gap-x-8 gap-y-3 text-[15px]">
-            <Link to="/website-laten-maken" className={linkClass}>
+          <nav aria-label="Juridisch" className="flex flex-wrap gap-x-8 text-[15px] max-md:-my-2.5 md:gap-y-3">
+            <Link to="/website-laten-maken" className={navClass}>
               Website laten maken
             </Link>
-            <Link to="/privacyverklaring" className={linkClass}>
+            <Link to="/privacyverklaring" className={navClass}>
               Privacyverklaring
             </Link>
-            <Link to="/algemene-voorwaarden" className={linkClass}>
+            <Link to="/algemene-voorwaarden" className={navClass}>
               Algemene voorwaarden
             </Link>
-            <a href="/#contact" className={linkClass}>
+            <a href="/#contact" className={navClass}>
               Contact
             </a>
           </nav>
