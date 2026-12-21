@@ -3,7 +3,7 @@ import Magnetic from "./motion/Magnetic";
 import Marquee from "./motion/Marquee";
 import { packages, formatEuro } from "@/lib/site";
 
-const TITLE = ["Websites", "voor", "vakmannen", "en", "kmo’s", "in", "de", "Kempen"];
+const TITLE = ["Websites", "voor", "vakmannen,", "kmo’s", "en", "verenigingen", "in", "de", "Kempen"];
 
 /** Voor wie Finn bouwt: de vakken rollen als band door het beeld. Geen klantnamen, enkel beroepen. */
 const TRADES = ["Dakwerkers", "Schrijnwerkers", "Loodgieters", "Tuinaannemers", "Garages", "Elektriciens", "Kappers", "Bakkers"];

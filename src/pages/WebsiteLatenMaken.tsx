@@ -30,8 +30,8 @@ const WebsiteLatenMaken = () => {
             Website laten maken in de Kempen
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            FlipForward bouwt websites voor kmo's en
-            zelfstandigen in de Kempen, tegen een vaste prijs, en blijft daarna je vaste aanspreekpunt voor hosting, onderhoud en
+            FlipForward bouwt websites voor kmo's, zelfstandigen en
+            verenigingen in de Kempen, tegen een vaste prijs, en blijft daarna je vaste aanspreekpunt voor hosting, onderhoud en
             aanpassingen.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
