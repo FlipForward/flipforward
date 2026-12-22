@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Reveal from "./motion/Reveal";
+import Marquee from "./motion/Marquee";
 
 interface Testimonial {
   quote: string;
@@ -36,7 +37,7 @@ const testimonials: Testimonial[] = [
   },
 ];
 
-type Stijl = "briefjes" | "chat" | "wissel";
+type Stijl = "briefjes" | "chat" | "wissel" | "band" | "lijst" | "stapel";
 /** Tijdelijk: drie voorstellen, Finn kiest er één. */
 const STIJL = (import.meta.env.VITE_GETUIG_STIJL as Stijl | undefined) ?? "briefjes";
 
@@ -142,6 +143,105 @@ const Wissel = () => {
   );
 };
 
+
+/** Voorstel D: de kernzinnen rollen als een band, de volledige quotes eronder. */
+const Band = () => (
+  <div>
+    <Marquee speed={2} className="-mx-4 border-y border-foreground py-4 sm:mx-0 sm:py-6">
+      {testimonials.map((t) => (
+        <span key={t.name} className="flex items-center text-3xl tracking-[-0.02em] sm:text-5xl">
+          <span className="px-6">
+            <span className="text-primary">“</span>
+            {t.highlight}
+            <span className="text-primary">”</span>
+          </span>
+          <span className="text-base text-muted-foreground sm:text-lg">{t.name}</span>
+          <span aria-hidden="true" className="px-6 text-primary">✦</span>
+        </span>
+      ))}
+    </Marquee>
+    <ul className="mt-8 grid gap-8 md:grid-cols-2 md:gap-12">
+      {testimonials.map((t) => (
+        <li key={t.name}>
+          <figure>
+            <blockquote className="leading-relaxed text-muted-foreground">{t.quote}</blockquote>
+            <figcaption className="mt-3 text-sm">
+              {t.name}, <span className="text-muted-foreground">{t.role}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
+
+/** Voorstel E: een lijst zoals een aftiteling, naam groot links en de quote rechts. */
+const Lijst = () => (
+  <ul className="border-b border-foreground">
+    {testimonials.map((t, i) => (
+      <li key={t.name} className="border-t border-foreground py-8 sm:py-10">
+        <figure className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
+          <figcaption className="flex items-baseline gap-4 md:block">
+            <span className="text-sm text-muted-foreground md:block">{String(i + 1).padStart(2, "0")}</span>
+            <span className="text-3xl tracking-[-0.02em] sm:text-5xl md:mt-2 md:block">{t.name}</span>
+            <span className="text-sm text-muted-foreground md:mt-2 md:block">{t.role}</span>
+          </figcaption>
+          <blockquote className="text-lg leading-relaxed sm:text-xl">
+            <span className="text-primary">“</span>
+            {t.quote}
+            <span className="text-primary">”</span>
+          </blockquote>
+        </figure>
+      </li>
+    ))}
+  </ul>
+);
+
+/** Voorstel F: een stapeltje kaarten; tik en de bovenste gaat achteraan. */
+const Stapel = () => {
+  const [eerste, setEerste] = useState(0);
+  const n = testimonials.length;
+  return (
+    <div className="mx-auto max-w-2xl">
+      <div className="relative">
+        {testimonials.map((t, i) => {
+          const plaats = (i - eerste + n) % n;
+          return (
+            <figure
+              key={t.name}
+              aria-hidden={plaats !== 0}
+              className={`rounded-3xl border border-foreground/10 bg-background p-6 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)] transition-all duration-500 ease-out motion-reduce:transition-none sm:p-10 ${
+                plaats === 0 ? "relative z-10" : "absolute inset-0 z-0 translate-y-4 scale-[0.96] opacity-60 sm:translate-y-6"
+              }`}
+            >
+              <blockquote className="text-lg leading-relaxed sm:text-xl">
+                <span className="text-primary">“</span>
+                {t.quote}
+                <span className="text-primary">”</span>
+              </blockquote>
+              <figcaption className="mt-6 flex items-center gap-3">
+                <Initiaal naam={t.name} className="bg-foreground text-background" />
+                <span className="text-sm leading-snug">
+                  <span className="block">{t.name}</span>
+                  <span className="block text-muted-foreground">{t.role}</span>
+                </span>
+              </figcaption>
+            </figure>
+          );
+        })}
+      </div>
+      <div className="mt-10 flex items-center justify-between">
+        <span className="text-sm text-muted-foreground">
+          {eerste + 1} / {n}
+        </span>
+        <button type="button" onClick={() => setEerste((eerste + 1) % n)} className="ff-btn ff-btn-line min-h-11">
+          Volgende
+        </button>
+      </div>
+    </div>
+  );
+};
+
 const Testimonials = () => {
   if (testimonials.length === 0) return null;
   return (
@@ -153,7 +253,7 @@ const Testimonials = () => {
           </h2>
         </Reveal>
         <Reveal className="mt-8 sm:mt-12">
-          {STIJL === "chat" ? <Chat /> : STIJL === "wissel" ? <Wissel /> : <Briefjes />}
+          {STIJL === "chat" ? <Chat /> : STIJL === "wissel" ? <Wissel /> : STIJL === "band" ? <Band /> : STIJL === "lijst" ? <Lijst /> : STIJL === "stapel" ? <Stapel /> : <Briefjes />}
         </Reveal>
       </div>
     </section>
