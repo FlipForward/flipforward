@@ -3,10 +3,12 @@ import Reveal from "./motion/Reveal";
 
 interface Testimonial {
   quote: string;
-  /** Voornaam, nooit de volledige naam (Finn, 21/12/2026). */
+  /** Bedrijf of project (Finn 23/12/2026: overal zoals "Bavago, Herentals"). Nooit een volledige persoonsnaam. */
   name: string;
-  /** Rol bij het bedrijf, bv. "bedrijfsleider van Ground Field". */
+  /** Tweede regel: de gemeente, of wie het zei als het geen bedrijf zelf is. */
   role: string;
+  /** Site van dat bedrijf of project, opent in een nieuw tabblad. */
+  link: string;
   /** Waar de reactie vandaan komt (enkel voor ons, niet getoond). */
   source: string;
 }
@@ -21,20 +23,23 @@ const testimonials: Testimonial[] = [
       "Wij zijn ontzettend blij met onze nieuwe website! Vanaf het eerste gesprek tot de uiteindelijke lancering was de samenwerking met Flipforward heel aangenaam. Er werd goed geluisterd naar onze wensen, er werd creatief meegedacht en de communicatie verliep altijd vlot. Een echte aanrader als je op zoek bent naar een professionele website en een fijne partner!",
     name: "Bavago",
     role: "Herentals",
+    link: "https://bavago.be",
     source: "Mail van Bavago aan Finn (23/12/2026); Finn kondigde aan dat het met \"Bavago, Herentals\" op de site komt",
   },
   {
     quote:
       "Wat een fijne ervaring om mijn website door Finn te laten bouwen! Je merkt meteen dat hij een jonge ondernemer is met veel passie en frisse ideeën. Geen vraag was te veel; hij werkt razendsnel en is ontzettend flexibel als er nog iets aangepast moest worden. Het resultaat mag er echt zijn. Mijn nieuwe site ziet er geweldig uit en ik krijg er nu al veel positieve reacties op!",
-    name: "Tim",
-    role: "bedrijfsleider van Ground Field",
+    name: "Ground Field",
+    role: "Arendonk",
+    link: "https://www.ground-field.be",
     source: "Letterlijk van Tim, via Finn (21/12/2026)",
   },
   {
     quote:
       "Uitstekende tool, al geruime tijd in gebruik en telkens opnieuw tot op de komma nauwkeurig. Professioneel, overzichtelijk en bijzonder gebruiksvriendelijk. Een absolute aanrader! Knap werk, Finn.",
-    name: "Merlijn",
-    role: "driver bij GetDriven",
+    name: "DriverDash",
+    role: "Merlijn, driver bij GetDriven",
+    link: "https://driverdash.be",
     source: "Reactie op Finns LinkedIn-post over DriverDash",
   },
 ];
@@ -150,7 +155,15 @@ const Testimonials = () => {
                       {t.name.charAt(0)}
                     </span>
                     <span className="text-sm leading-snug">
-                      <span className="block">{t.name}</span>
+                      <a
+                        href={t.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        tabIndex={plaats === 0 ? undefined : -1}
+                        className="block underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-primary"
+                      >
+                        {t.name}
+                      </a>
                       <span className="block text-muted-foreground">{t.role}</span>
                     </span>
                   </figcaption>
