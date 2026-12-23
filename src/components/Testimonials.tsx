@@ -1,6 +1,5 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Reveal from "./motion/Reveal";
-import SwipeDots from "./SwipeDots";
 
 interface Testimonial {
   quote: string;
@@ -46,56 +45,107 @@ const Pijl = ({ terug = false }: { terug?: boolean }) => (
   </svg>
 );
 
-/** Carrousel van kaarten: swipen op gsm, pijlen en bolletjes overal. De volgende kaart piept rechts uit. */
-const Testimonials = () => {
-  const rij = useRef<HTMLUListElement>(null);
-  if (testimonials.length === 0) return null;
+/** Hoe lang één getuigenis bovenaan blijft liggen voor de stapel vanzelf doorschuift. */
+const INTERVAL_MS = 7000;
 
-  const schuif = (richting: 1 | -1) => {
-    const el = rij.current;
-    const kaart = el?.firstElementChild as HTMLElement | null;
-    if (!el || !kaart) return;
-    const stap = kaart.offsetWidth + parseFloat(getComputedStyle(el).columnGap || "0");
-    const eind = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2;
-    if (richting === 1 && eind) el.scrollTo({ left: 0, behavior: "smooth" });
-    else if (richting === -1 && el.scrollLeft <= 2) el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
-    else el.scrollBy({ left: richting * stap, behavior: "smooth" });
-  };
+/**
+ * Stapel kaarten: de bovenste is leesbaar, de volgende piepen eronder uit. Schuift vanzelf door,
+ * pauzeert onder de muis, bij focus, buiten beeld en bij "minder beweging". Swipen op gsm kan ook.
+ */
+const Testimonials = () => {
+  const n = testimonials.length;
+  const [eerste, setEerste] = useState(0);
+  const [pauze, setPauze] = useState(false);
+  const [inBeeld, setInBeeld] = useState(false);
+  const [rustig, setRustig] = useState(false);
+  const stapel = useRef<HTMLDivElement>(null);
+  const startX = useRef<number | null>(null);
+
+  const ga = (richting: 1 | -1) => setEerste((e) => (e + richting + n) % n);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const zet = () => setRustig(mq.matches);
+    zet();
+    mq.addEventListener("change", zet);
+    return () => mq.removeEventListener("change", zet);
+  }, []);
+
+  useEffect(() => {
+    const el = stapel.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInBeeld(e.isIntersecting), { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const loopt = n > 1 && inBeeld && !pauze && !rustig;
+
+  useEffect(() => {
+    if (!loopt) return;
+    const t = window.setTimeout(() => {
+      if (!document.hidden) setEerste((e) => (e + 1) % n);
+    }, INTERVAL_MS);
+    return () => window.clearTimeout(t);
+  }, [loopt, eerste, n]);
+
+  if (n === 0) return null;
 
   return (
     <section id="getuigenissen" aria-labelledby="getuigenissen-title" className="py-16 sm:py-24">
       <div className="wrap">
-        <Reveal className="flex items-end justify-between gap-6">
+        <Reveal>
           <h2 id="getuigenissen-title" className="h-section">
             Wat anderen zeggen
           </h2>
-          {testimonials.length > 1 && (
-            <div className="hidden shrink-0 gap-2 sm:flex">
-              <button type="button" onClick={() => schuif(-1)} aria-label="Vorige getuigenis" className="grid h-12 w-12 place-items-center rounded-full border border-foreground/20 transition-colors hover:border-foreground hover:bg-foreground hover:text-background">
-                <Pijl terug />
-              </button>
-              <button type="button" onClick={() => schuif(1)} aria-label="Volgende getuigenis" className="grid h-12 w-12 place-items-center rounded-full border border-foreground/20 transition-colors hover:border-foreground hover:bg-foreground hover:text-background">
-                <Pijl />
-              </button>
-            </div>
-          )}
         </Reveal>
 
-        <Reveal className="mt-8 sm:mt-12">
-          <ul
-            ref={rij}
+        <Reveal className="mx-auto mt-8 max-w-2xl sm:mt-12">
+          <div
+            ref={stapel}
+            role="region"
+            aria-roledescription="carrousel"
             aria-label="Getuigenissen"
-            className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth scroll-px-4 px-4 sm:scroll-px-0 pb-10 pt-2 [scrollbar-width:none] sm:mx-0 sm:gap-6 sm:px-0 [&::-webkit-scrollbar]:hidden"
+            onMouseEnter={() => setPauze(true)}
+            onMouseLeave={() => setPauze(false)}
+            onFocus={() => setPauze(true)}
+            onBlur={() => setPauze(false)}
+            onTouchStart={(e) => {
+              startX.current = e.touches[0].clientX;
+              setPauze(true);
+            }}
+            onTouchEnd={(e) => {
+              const begin = startX.current;
+              startX.current = null;
+              setPauze(false);
+              if (begin === null) return;
+              const dx = e.changedTouches[0].clientX - begin;
+              if (Math.abs(dx) > 40) ga(dx < 0 ? 1 : -1);
+            }}
+            className="grid pb-8 sm:pb-10"
           >
-            {testimonials.map((t) => (
-              <li key={t.name} className="w-[88%] shrink-0 snap-start sm:w-[75%] lg:w-[58%]">
-                <figure className="flex h-full flex-col rounded-3xl border border-foreground/10 bg-background p-6 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)] sm:p-10">
-                  <blockquote className="flex-1 text-lg leading-relaxed sm:text-xl">
+            {testimonials.map((t, i) => {
+              const plaats = (i - eerste + n) % n;
+              const stand =
+                plaats === 0
+                  ? "z-30 translate-y-0 scale-100 opacity-100"
+                  : plaats === 1
+                    ? "pointer-events-none z-20 translate-y-4 scale-[0.96] opacity-70 sm:translate-y-5"
+                    : "pointer-events-none z-10 translate-y-8 scale-[0.92] opacity-40 sm:translate-y-10";
+              return (
+                <figure
+                  key={t.name}
+                  aria-hidden={plaats !== 0}
+                  aria-roledescription="dia"
+                  aria-label={`${i + 1} van ${n}`}
+                  className={`col-start-1 row-start-1 flex flex-col rounded-3xl border border-foreground/10 bg-background p-6 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)] transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none sm:p-10 ${stand}`}
+                >
+                  <blockquote className={`flex-1 text-lg leading-relaxed transition-opacity duration-500 sm:text-xl ${plaats === 0 ? "opacity-100" : "opacity-0"}`}>
                     <span className="text-primary">“</span>
                     {t.quote}
                     <span className="text-primary">”</span>
                   </blockquote>
-                  <figcaption className="mt-6 flex items-center gap-3">
+                  <figcaption className={`mt-6 flex items-center gap-3 transition-opacity duration-500 ${plaats === 0 ? "opacity-100" : "opacity-0"}`}>
                     <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-foreground text-background">
                       {t.name.charAt(0)}
                     </span>
@@ -105,10 +155,34 @@ const Testimonials = () => {
                     </span>
                   </figcaption>
                 </figure>
-              </li>
-            ))}
-          </ul>
-          <SwipeDots row={rij} labels={testimonials.map((t) => t.name)} className="-mt-4" />
+              );
+            })}
+          </div>
+
+          {n > 1 && (
+            <div className="mt-4 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <span className="text-sm tabular-nums text-muted-foreground" aria-live="polite">
+                  {eerste + 1} / {n}
+                </span>
+                <span aria-hidden="true" className="relative h-px w-16 overflow-hidden bg-foreground/15 sm:w-24">
+                  <span
+                    key={`${eerste}-${loopt}`}
+                    className="absolute inset-y-0 left-0 bg-foreground"
+                    style={loopt ? { animation: `getuig-balk ${INTERVAL_MS}ms linear forwards` } : { width: 0 }}
+                  />
+                </span>
+              </div>
+              <div className="flex gap-2">
+                <button type="button" onClick={() => ga(-1)} aria-label="Vorige getuigenis" className="grid h-12 w-12 place-items-center rounded-full border border-foreground/20 transition-colors hover:border-foreground hover:bg-foreground hover:text-background">
+                  <Pijl terug />
+                </button>
+                <button type="button" onClick={() => ga(1)} aria-label="Volgende getuigenis" className="grid h-12 w-12 place-items-center rounded-full border border-foreground/20 transition-colors hover:border-foreground hover:bg-foreground hover:text-background">
+                  <Pijl />
+                </button>
+              </div>
+            </div>
+          )}
         </Reveal>
       </div>
     </section>

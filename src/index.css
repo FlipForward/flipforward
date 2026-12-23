@@ -235,3 +235,5 @@
   --input: 222 20% 18%;
   --ring: 10 89% 55%;
 }
+
+@keyframes getuig-balk { from { width: 0; } to { width: 100%; } }
